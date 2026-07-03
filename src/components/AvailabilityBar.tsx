@@ -39,7 +39,7 @@ export default function AvailabilityBar({ variant = "float" }: { variant?: "floa
       aria-label="Check villa availability"
       className={`${base} w-full p-3 sm:p-4`}
     >
-      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-[1fr_1fr_1fr_auto] sm:gap-3">
+      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-[1fr_1fr_1fr_auto] sm:gap-3">
         {/* Check-in */}
         <div className="flex flex-col gap-1.5">
           <label
@@ -84,7 +84,7 @@ export default function AvailabilityBar({ variant = "float" }: { variant?: "floa
         </div>
 
         {/* Guests */}
-        <div className="flex flex-col gap-1.5">
+        <div className="col-span-2 flex flex-col gap-1.5 sm:col-span-1">
           <label
             htmlFor={guestsId}
             className="flex items-center gap-1.5 pl-1 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground"
@@ -106,7 +106,7 @@ export default function AvailabilityBar({ variant = "float" }: { variant?: "floa
         </div>
 
         {/* Submit */}
-        <div className="flex items-end">
+        <div className="col-span-2 flex items-end sm:col-span-1">
           <button
             type="submit"
             className="group flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-amber px-6 py-3.5 text-[0.95rem] font-semibold text-white shadow-soft transition-all duration-200 hover:bg-amber-soft hover:shadow-card sm:w-auto"
