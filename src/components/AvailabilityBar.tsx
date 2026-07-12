@@ -1,31 +1,28 @@
 "use client";
 
-import { useId, useState } from "react";
-import { CalendarIcon, GuestsIcon, ArrowIcon } from "./icons";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { ArrowIcon } from "./icons";
+import { DateRangePicker } from "./booking/DateRangePicker";
+import { GuestDropdown } from "./booking/GuestDropdown";
+import { EMPTY_SEARCH } from "@/lib/booking";
 
 /**
- * Floating glass availability bar. Fully keyboard-navigable: real <label>s,
- * native date inputs, a native <select>, and a submit button. No custom
- * widgets that break tab order.
+ * Floating glass availability bar. Uses the same popover date-range picker
+ * and guest dropdown as /book. Submitting navigates to /book with the
+ * search prefilled as query params.
  */
 export default function AvailabilityBar({ variant = "float" }: { variant?: "float" | "inline" }) {
-  const inId = useId();
-  const outId = useId();
-  const guestsId = useId();
-
-  const [checkIn, setCheckIn] = useState("");
-  const [checkOut, setCheckOut] = useState("");
-  const [msg, setMsg] = useState<string | null>(null);
-
-  // Min check-out is the day after check-in (or today).
-  const today = "2026-07-03";
-  const minOut = checkIn || today;
+  const router = useRouter();
+  const [search, setSearch] = useState(EMPTY_SEARCH);
 
   function onSubmit(e: React.FormEvent) {
     e.preventDefault();
-    setMsg(
-      "Thank you — our reservations team will confirm your dates by email within the hour.",
-    );
+    const params = new URLSearchParams();
+    if (search.checkIn) params.set("checkIn", search.checkIn);
+    if (search.checkOut) params.set("checkOut", search.checkOut);
+    if (search.guests) params.set("guests", search.guests);
+    router.push(`/book${params.size ? `?${params.toString()}` : ""}`);
   }
 
   const base =
@@ -39,70 +36,20 @@ export default function AvailabilityBar({ variant = "float" }: { variant?: "floa
       aria-label="Check villa availability"
       className={`${base} w-full p-3 sm:p-4`}
     >
-      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-[1fr_1fr_1fr_auto] sm:gap-3">
-        {/* Check-in */}
-        <div className="flex flex-col gap-1.5">
-          <label
-            htmlFor={inId}
-            className="flex items-center gap-1.5 pl-1 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground"
-          >
-            <CalendarIcon className="h-3.5 w-3.5 text-ocean" />
-            Check in
-          </label>
-          <input
-            id={inId}
-            type="date"
-            required
-            min={today}
-            value={checkIn}
-            onChange={(e) => {
-              setCheckIn(e.target.value);
-              if (checkOut && e.target.value && checkOut <= e.target.value) setCheckOut("");
-            }}
-            className="rounded-2xl border border-border bg-white/80 px-4 py-3 text-[0.95rem] text-foreground transition-colors focus:border-ocean"
+      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-[1fr_1fr_auto] sm:gap-3">
+        <div className="col-span-2 sm:col-span-1">
+          <DateRangePicker
+            checkIn={search.checkIn}
+            checkOut={search.checkOut}
+            onChange={({ checkIn, checkOut }) => setSearch((s) => ({ ...s, checkIn, checkOut }))}
           />
         </div>
 
-        {/* Check-out */}
-        <div className="flex flex-col gap-1.5">
-          <label
-            htmlFor={outId}
-            className="flex items-center gap-1.5 pl-1 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground"
-          >
-            <CalendarIcon className="h-3.5 w-3.5 text-ocean" />
-            Check out
-          </label>
-          <input
-            id={outId}
-            type="date"
-            required
-            min={minOut}
-            value={checkOut}
-            onChange={(e) => setCheckOut(e.target.value)}
-            className="rounded-2xl border border-border bg-white/80 px-4 py-3 text-[0.95rem] text-foreground transition-colors focus:border-ocean"
+        <div className="col-span-2 sm:col-span-1">
+          <GuestDropdown
+            value={search.guests}
+            onChange={(guests) => setSearch((s) => ({ ...s, guests }))}
           />
-        </div>
-
-        {/* Guests */}
-        <div className="col-span-2 flex flex-col gap-1.5 sm:col-span-1">
-          <label
-            htmlFor={guestsId}
-            className="flex items-center gap-1.5 pl-1 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground"
-          >
-            <GuestsIcon className="h-3.5 w-3.5 text-ocean" />
-            Guests
-          </label>
-          <select
-            id={guestsId}
-            defaultValue="2"
-            className="cursor-pointer rounded-2xl border border-border bg-white/80 px-4 py-3 text-[0.95rem] text-foreground transition-colors focus:border-ocean"
-          >
-            <option value="1">1 guest</option>
-            <option value="2">2 guests</option>
-            <option value="3">3 guests</option>
-            <option value="4">4 guests</option>
-            <option value="5">5+ guests</option>
-          </select>
         </div>
 
         {/* Submit */}
@@ -116,13 +63,6 @@ export default function AvailabilityBar({ variant = "float" }: { variant?: "floa
           </button>
         </div>
       </div>
-
-      <p
-        aria-live="polite"
-        className={`mt-2 px-1 text-sm text-ocean transition-opacity ${msg ? "opacity-100" : "sr-only opacity-0"}`}
-      >
-        {msg}
-      </p>
     </form>
   );
 }

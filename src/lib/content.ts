@@ -179,3 +179,14 @@ export const IDR = (n: number) =>
     currency: "IDR",
     maximumFractionDigits: 0,
   }).format(n);
+
+export const CONTACT = {
+  address: "Jalan Pantai Selaras, Pecatu, Uluwatu, Bukit Peninsula, Bali 80361, Indonesia",
+  province: "Bali, Indonesia",
+  phone: "+62 361 123 45678",
+  whatsapp: "+62 812 3900 4500",
+  email: "stay@selarascliff.com",
+  airportCode: "DPS",
+  airportName: "Ngurah Rai International",
+  transferMins: "60–75 minutes",
+};

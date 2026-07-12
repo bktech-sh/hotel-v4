@@ -176,3 +176,41 @@ export const CheckIcon = (p: IconProps) => (
     <path d="M4 12.5 9 17.5 20 6.5" />
   </Base>
 );
+
+export const CloseIcon = (p: IconProps) => (
+  <Base {...p}>
+    <path d="M6 6l12 12M18 6L6 18" />
+  </Base>
+);
+
+export const ChevronLeftIcon = (p: IconProps) => (
+  <Base {...p}>
+    <path d="M15 5l-7 7 7 7" />
+  </Base>
+);
+
+export const ChevronRightIcon = (p: IconProps) => (
+  <Base {...p}>
+    <path d="M9 5l7 7-7 7" />
+  </Base>
+);
+
+export const FilterIcon = (p: IconProps) => (
+  <Base {...p}>
+    <path d="M4 6h16M7 12h10M10 18h4" />
+  </Base>
+);
+
+export const ImagesIcon = (p: IconProps) => (
+  <Base {...p}>
+    <rect x="3" y="6" width="14" height="12" rx="2" />
+    <path d="M7 12.5l2.3-2.3a1.5 1.5 0 0 1 2.1 0l3.6 3.6M13.5 11a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z" />
+    <path d="M20 8.5V17a2 2 0 0 1-2 2H9.5" />
+  </Base>
+);
+
+export const WhatsappIcon = (p: IconProps) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" {...p}>
+    <path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5Zm0 1.8a7.7 7.7 0 0 1 6.5 11.8l-.2.4.7 2.6-2.7-.7-.4.2A7.7 7.7 0 1 1 12 4.3Zm-3.1 3.3c-.2 0-.5 0-.7.3-.2.3-.9.9-.9 2.1 0 1.2.9 2.4 1 2.6.1.1 1.8 2.9 4.4 4 .6.3 1.1.4 1.5.5.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.4-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.7.8-.8 1-.1.1-.3.2-.6 0-.3-.1-1.1-.4-2.1-1.3-.8-.7-1.3-1.6-1.5-1.8-.1-.3 0-.4.1-.5l.4-.5c.1-.1.2-.3.2-.4.1-.1 0-.3 0-.4-.1-.1-.6-1.5-.9-2-.2-.5-.4-.5-.6-.5h-.4Z" />
+  </svg>
+);
